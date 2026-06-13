@@ -1,0 +1,60 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Sales Dashboard";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SignalR_Test.WebApp</title>
+    <!-- Tailwind CSS for rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+    <!-- Top bar -->
+    <header class="border-b border-gray-700 bg-gray-800 px-6 py-3 flex items-center justify-between shrink-0">
+        <h1 class="text-xl font-bold tracking-tight flex items-center gap-2">
+            <span class="text-yellow-400 text-2xl">🛒</span>
+            Sales Dashboard
+        </h1>
+        <div class="flex items-center gap-3">
+            <span id="connectionStatus" class="flex items-center gap-1.5 text-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block" id="statusDot"></span>
+                <span id="statusText" class="text-gray-400">Disconnected</span>
+            </span>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="p-6 flex-1 flex flex-col items-center justify-center max-w-4xl mx-auto w-full">
+        <div class="bg-gray-800 rounded-xl p-6 border border-gray-700 shadow-lg w-full">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold text-gray-400 uppercase tracking-wider">Sales Revenue Breakdown</h2>
+                <button id="refreshSalesBtn"
+                        class="text-sm bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg transition-colors duration-150 font-medium">
+                    ↻ Refresh
+                </button>
+            </div>
+            
+            <!-- Pie Chart Container -->
+            <div id="pieChart" class="h-96 w-full mb-8"></div>
+            
+            <!-- Interactive Controls -->
+            <div class="border-t border-gray-700 pt-6">
+                <h3 class="text-md font-semibold text-gray-300 mb-4 text-center">Record New Sales (Items Sold)</h3>
+                <div class="flex flex-wrap justify-center gap-4" id="salesControls">
+                    <!-- Controls will be populated by JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="~/js/signalr.min.js"></script>
+    <script src="~/js/dashboard.js"></script>
+</body>
+</html>
